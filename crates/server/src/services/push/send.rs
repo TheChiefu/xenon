@@ -136,8 +136,9 @@ async fn notify(
         }
 
         // Log invalid responses
-        let host = response.url().host_str().unwrap_or_default();
-        tracing::warn!("{host} answered {status}, subscription removed: {removed}");
+        let host = response.url().host_str().unwrap_or_default().to_string();
+        let body = response.text().await.unwrap_or_default();
+        tracing::warn!("{host} - {status}: {body}");
     }
 
     Ok(())
