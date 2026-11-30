@@ -118,15 +118,26 @@ async fn notify(
         let response = match CLIENT.execute(request).await {
             Ok(response) => response,
             Err(e) => {
-                tracing::trace!("could not POST to service: {e}");
+                tracing::warn!("could not POST to service: {e}");
                 continue;
             }
         };
 
-        // Delete subscriptions the push service no longer knows
-        if response.status() == StatusCode::NOT_FOUND || response.status() == StatusCode::GONE {
+        // Check if response was successful
+        let status = response.status();
+        if status.is_success() {
+            continue;
+        }
+
+        // Delete subscriptions if response back indicates it is no longer usable
+        let deletable = matches!(status, StatusCode::BAD_REQUEST | StatusCode::NOT_FOUND | StatusCode::GONE); 
+        if deletable {
             store::remove_unreachable(pool, &subscription.endpoint).await?;
         }
+
+        // Log invalid responses
+        let host = response.url().host_str().unwrap_or_default();
+        tracing::warn!("{host} answered {status}, subscription removed: {removed}");
     }
 
     Ok(())
