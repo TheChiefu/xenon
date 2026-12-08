@@ -43,8 +43,9 @@ export function cssTime(name: string): number {
 // Writes a byte count in the largest unit that divides it evenly
 export function formatBytes(bytes: number): string {
     for (const [unit, size] of BYTE_UNITS) {
-        if (bytes % size === 0) {
-            return `${bytes / size}${unit}`;
+        if (bytes >= size) {
+            const value = bytes / size;
+            return `${value >= 100 || value % 1 == 0 ? value : value.toFixed(1)}${unit}`;
         }
     }
 
