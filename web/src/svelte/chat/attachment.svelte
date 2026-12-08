@@ -41,7 +41,7 @@ function load(): void {
     });
 }
 
-// Only images are fetched in view, other files are downloaded on click
+// Fetch once certain media are visible
 function lazyLoad(node: HTMLElement): ActionReturn {
     if (!isMedia || attachment.spoiler) {
         return {};
@@ -63,7 +63,7 @@ function lazyLoad(node: HTMLElement): ActionReturn {
     };
 }
 
-// Reveals a spoiler, fetching the file when it is an image
+// Reveals a spoiler and fetches its file
 function reveal(): void {
     revealed = true;
     if (isMedia) {
