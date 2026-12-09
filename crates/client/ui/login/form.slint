@@ -1,7 +1,6 @@
 import { Button } from "../widgets/button.slint";
 import { Input } from "../widgets/input.slint";
 import { Field } from "field.slint";
-import { Strings } from "../strings.slint";
 import { Layout } from "../layout.slint";
 import { Session } from "../state/session.slint";
 
@@ -17,7 +16,7 @@ export component Form inherits VerticalLayout {
     spacing: Layout.spacing;
 
     Field {
-        label: Strings.username;
+        label: @tr("label-username");
         Input {
             text <=> root.username;
             accepted => { root.submit(); }
@@ -25,7 +24,7 @@ export component Form inherits VerticalLayout {
     }
 
     Field {
-        label: Strings.password;
+        label: @tr("label-password");
         Input {
             text <=> root.password;
             input-type: InputType.password;
@@ -34,7 +33,7 @@ export component Form inherits VerticalLayout {
     }
 
     Field {
-        label: Strings.server;
+        label: @tr("label-server");
         Input {
             text <=> root.server;
             accepted => { root.submit(); }
@@ -42,7 +41,7 @@ export component Form inherits VerticalLayout {
     }
 
     Button {
-        text: Strings.sign-in;
+        text: @tr("button-sign-in");
         clicked => { root.submit(); }
     }
 }

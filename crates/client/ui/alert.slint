@@ -1,6 +1,5 @@
 import { Layout } from "layout.slint";
 import { Theme } from "theme.slint";
-import { Strings } from "strings.slint";
 import { Status } from "state/status.slint";
 
 export component Alert inherits VerticalLayout {
@@ -11,9 +10,11 @@ export component Alert inherits VerticalLayout {
             padding: Layout.control-padding;
             spacing: Layout.spacing;
 
-            Text {
-                text: Strings.error(Status.error);
+            TextInput {
+                text: @tr("alert-error") + ": " + Status.error;
                 color: Theme.colors.text;
+                read-only: true;
+                single-line: false;
                 wrap: word-wrap;
                 vertical-alignment: center;
                 horizontal-stretch: 1;

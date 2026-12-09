@@ -2,7 +2,7 @@
 
 use slint::ComponentHandle;
 
-use client::api::ErrorMessage;
+use client::errors::Error;
 use crate::gui;
 use crate::gui::subscriptions::{Subscribe, SubscribeWith};
 use crate::gui::window::{App, Status};
@@ -26,6 +26,6 @@ fn hide_busy(app: &App) {
     app.global::<Status>().set_busy(false);
 }
 
-fn hide_busy_after_error(app: &App, _: ErrorMessage) {
+fn hide_busy_after_error(app: &App, _: Error) {
     app.global::<Status>().set_busy(false);
 }

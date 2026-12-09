@@ -7,7 +7,7 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-use crate::api::ErrorMessage;
+use crate::errors::Error;
 
 const ACCOUNTS_FILE: &str = "accounts.json";
 
@@ -50,14 +50,14 @@ pub fn active() -> Option<Account> {
 }
 
 /// Add or replace an account
-pub fn add(account: Account) -> Result<(), ErrorMessage> {
+pub fn add(account: Account) -> Result<(), Error> {
     let mut accounts = read();
     accounts.insert(account.key(), account);
     write(&accounts)
 }
 
 /// Remove an account
-pub fn remove(key: &str) -> Result<Option<Account>, ErrorMessage> {
+pub fn remove(key: &str) -> Result<Option<Account>, Error> {
     let mut accounts = read();
     let removed = accounts.remove(key);
     write(&accounts)?;
@@ -65,7 +65,7 @@ pub fn remove(key: &str) -> Result<Option<Account>, ErrorMessage> {
 }
 
 /// Mark an account as active
-pub fn activate(key: &str) -> Result<Option<Account>, ErrorMessage> {
+pub fn activate(key: &str) -> Result<Option<Account>, Error> {
     let mut accounts = read();
     let Some(account) = accounts.get_mut(key) else {
         return Ok(None);
@@ -77,7 +77,7 @@ pub fn activate(key: &str) -> Result<Option<Account>, ErrorMessage> {
 }
 
 /// Mark an account as inactive
-pub fn deactivate(key: &str) -> Result<(), ErrorMessage> {
+pub fn deactivate(key: &str) -> Result<(), Error> {
     let mut accounts = read();
     if let Some(account) = accounts.get_mut(key) {
         account.active = false;
@@ -104,12 +104,12 @@ fn read() -> BTreeMap<String, Account> {
 }
 
 /// Write the accounts file
-fn write(accounts: &BTreeMap<String, Account>) -> Result<(), ErrorMessage> {
+fn write(accounts: &BTreeMap<String, Account>) -> Result<(), Error> {
     let text = serde_json::to_string_pretty(accounts).expect("saved accounts should serialize");
 
     match fs::write(path(), text) {
         Ok(()) => Ok(()),
-        Err(e) => Err(e.to_string()),
+        Err(e) => Err(Error::Storage(e.to_string())),
     }
 }
 

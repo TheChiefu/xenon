@@ -7,6 +7,7 @@ pub mod subscriptions;
 pub mod identity;
 pub mod server;
 pub mod session;
+pub mod windows;
 
 // Private, so only the window's side can reach the generated Slint types
 mod window {
@@ -37,6 +38,15 @@ pub fn run(ctx: &'static Context) -> Result<(), slint::PlatformError> {
     identity::subscribe(&app);
     server::subscribe(&app);
     session::connect(&app);
+
+    // Pop-up windows
+    windows::debugger::connect(&app);
+
+    // Main window, closing it ends the program
+    app.window().on_close_requested(|| {
+        let _ = slint::quit_event_loop();
+        slint::CloseRequestResponse::HideWindow
+    });
 
     app.run()
 }

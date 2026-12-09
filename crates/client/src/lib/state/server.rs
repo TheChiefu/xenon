@@ -4,11 +4,11 @@ use std::sync::Mutex;
 
 use types::routes::server::ServerInfo;
 
-use crate::api::{self, ErrorMessage};
+use crate::api;
+use crate::errors::Error;
 use crate::events::EventWith;
 use crate::state::session::Session;
 
-const NOT_SIGNED_IN: &str = "Not signed in";
 const LOCK_FAILED: &str = "server info should not be left locked by a crash";
 
 #[derive(Default)]
@@ -20,9 +20,9 @@ pub struct Server {
 impl Server {
 
     /// Load the session's server information
-    pub async fn load(&self, session: &Session) -> Result<(), ErrorMessage> {
+    pub async fn load(&self, session: &Session) -> Result<(), Error> {
         let Some(account) = session.active_account() else {
-            return Err(NOT_SIGNED_IN.to_string());
+            return Err(Error::NotSignedIn);
         };
 
         let info = api::server_info(&account.server).await?;

@@ -1,0 +1,14 @@
+import { ListView } from "std-widgets.slint";
+import { Row, LogRow } from "row.slint";
+
+export component Logs inherits VerticalLayout {
+    in property <[LogRow]> rows;
+
+    ListView {
+        vertical-stretch: 1;
+
+        for entry in root.rows: Row {
+            log: entry;
+        }
+    }
+}

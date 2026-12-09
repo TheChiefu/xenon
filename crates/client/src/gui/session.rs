@@ -94,7 +94,7 @@ async fn confirm_sign_out() {
         .show()
         .await;
 
-    if let MessageDialogResult::Yes = answer {
+    if let MessageDialogResult::Yes = answer { // BLOCKING, DO NOT DO
         let ctx = gui::context();
         auth::sign_out(ctx).await;
     }

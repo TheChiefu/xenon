@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: jp\n"
+
+# Titles
+msgid "title-app"
+msgstr "Xenon"
+msgid "title-debugger"
+msgstr "デバッガー"
+
+# Tabs
+msgid "tab-login"
+msgstr "ログイン"
+msgid "tab-register"
+msgstr "登録"
+msgid "tab-accounts"
+msgstr "アカウント"
+
+# Labels
+msgid "label-username"
+msgstr "ユーザー名"
+msgid "label-password"
+msgstr "パスワード"
+msgid "label-display-name"
+msgstr "表示名"
+msgid "label-registration-code"
+msgstr "招待コード"
+msgid "label-server"
+msgstr "サーバー"
+msgid "label-server-attributes"
+msgstr "属性"
+msgid "label-server-name"
+msgstr "名前"
+msgid "label-server-description"
+msgstr "説明"
+msgid "label-server-kind"
+msgstr "種類"
+msgid "label-server-version"
+msgstr "バージョン"
+msgid "label-file-size-max"
+msgstr "ファイルサイズ上限"
+msgid "label-attachments-max"
+msgstr "メッセージあたりの添付上限"
+
+# Buttons
+msgid "button-sign-in"
+msgstr "ログイン"
+msgid "button-create-account"
+msgstr "アカウントを作成"
+msgid "button-switch-account"
+msgstr "アカウントの切り替え"
+msgid "button-sign-out"
+msgstr "サインアウト"
+
+# Alerts
+msgid "alert-error"
+msgstr "エラー"
+msgid "alert-reconnecting"
+msgstr "切断されました。再接続をしています"
+
+# Units
+msgid "unit-seconds"
+msgstr "秒"
+
+# Logs
+msgid "log-level-all"
+msgstr "全部"
+msgid "log-level-error"
+msgstr "エラー"
+msgid "log-level-warning"
+msgstr "警告"
+msgid "log-level-info"
+msgstr "情報"

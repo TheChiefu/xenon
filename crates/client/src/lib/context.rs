@@ -1,10 +1,11 @@
-use crate::api::ErrorMessage;
 use crate::auth;
+use crate::errors::Error;
 use crate::events::{Event, EventWith};
 use crate::socket::session::SessionSocket;
 use crate::state::profile::Profile;
 use crate::state::server::Server;
 use crate::state::session::Session;
+use crate::logs::LOGS;
 
 #[derive(Default)]
 pub struct Context {
@@ -14,11 +15,12 @@ pub struct Context {
     pub socket: SessionSocket,
     pub working: Event,
     pub done: Event,
-    pub error: EventWith<ErrorMessage>,
+    pub error: EventWith<Error>,
 }
 
 pub fn start() -> &'static Context {
     let ctx: &'static Context = Box::leak(Box::default());
+    ctx.error.subscribe(|reason| LOGS.error(format!("{reason:?}")));
     ctx.session.signed_in.subscribe(move || {
         tokio::spawn(auth::load_session(ctx));
     });

@@ -5,6 +5,7 @@ use types::auth::Registration;
 use crate::accounts::{self, Account};
 use crate::api;
 use crate::context::Context;
+use crate::logs::LOGS;
 
 // PUBLIC METHODS //
 
@@ -164,7 +165,8 @@ async fn reconnect(ctx: &Context) {
                 holdoff = Duration::ZERO;
                 attempts = 0;
             }
-            Err(_) => {
+            Err(reason) => {
+                LOGS.error(format!("{reason:?}"));
                 holdoff = holdoff.saturating_mul(2).clamp(MIN_HOLDOFF, MAX_HOLDOFF);
                 attempts += 1;
             }

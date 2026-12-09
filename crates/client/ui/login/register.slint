@@ -1,7 +1,6 @@
 import { Button } from "../widgets/button.slint";
 import { Input } from "../widgets/input.slint";
 import { Field } from "field.slint";
-import { Strings } from "../strings.slint";
 import { Layout } from "../layout.slint";
 import { Session } from "../state/session.slint";
 
@@ -19,7 +18,7 @@ export component Register inherits VerticalLayout {
     spacing: Layout.spacing;
 
     Field {
-        label: Strings.username;
+        label: @tr("label-username");
         Input {
             text <=> root.username;
             accepted => { root.submit(); }
@@ -27,7 +26,7 @@ export component Register inherits VerticalLayout {
     }
 
     Field {
-        label: Strings.password;
+        label: @tr("label-password");
         Input {
             text <=> root.password;
             input-type: InputType.password;
@@ -36,7 +35,7 @@ export component Register inherits VerticalLayout {
     }
 
     Field {
-        label: Strings.display-name;
+        label: @tr("label-display-name");
         Input {
             text <=> root.display-name;
             accepted => { root.submit(); }
@@ -44,7 +43,7 @@ export component Register inherits VerticalLayout {
     }
 
     Field {
-        label: Strings.registration-code;
+        label: @tr("label-registration-code");
         Input {
             text <=> root.code;
             accepted => { root.submit(); }
@@ -52,7 +51,7 @@ export component Register inherits VerticalLayout {
     }
 
     Field {
-        label: Strings.server;
+        label: @tr("label-server");
         Input {
             text <=> root.server;
             accepted => { root.submit(); }
@@ -60,7 +59,7 @@ export component Register inherits VerticalLayout {
     }
 
     Button {
-        text: Strings.create-account;
+        text: @tr("button-create-account");
         clicked => { root.submit(); }
     }
 }

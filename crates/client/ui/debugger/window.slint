@@ -1,0 +1,21 @@
+import { Theme } from "../theme.slint";
+import { DebuggerStyle } from "style.slint";
+import { Logs } from "logs/logs.slint";
+import { LogLevel, LogRow } from "logs/row.slint";
+
+export { LogLevel, LogRow }
+
+export component Debugger inherits Window {
+    in property <[LogRow]> log-rows;
+
+    title: @tr("title-debugger");
+    preferred-width: DebuggerStyle.width;
+    preferred-height: DebuggerStyle.height;
+    background: Theme.colors.background;
+    default-font-size: DebuggerStyle.font-size;
+    default-font-family: DebuggerStyle.font;
+
+    Logs {
+        rows: root.log-rows;
+    }
+}

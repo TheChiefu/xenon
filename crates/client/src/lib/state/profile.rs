@@ -4,11 +4,11 @@ use std::sync::Mutex;
 
 use types::users::UserProfile;
 
-use crate::api::{self, ErrorMessage};
+use crate::api;
+use crate::errors::Error;
 use crate::events::EventWith;
 use crate::state::session::Session;
 
-const NOT_SIGNED_IN: &str = "Not signed in";
 const LOCK_FAILED: &str = "profile should not be left locked by a crash";
 
 #[derive(Default)]
@@ -20,10 +20,10 @@ pub struct Profile {
 impl Profile {
 
     /// Load the signed-in account's profile from its server
-    pub async fn load(&self, session: &Session) -> Result<(), ErrorMessage> {
+    pub async fn load(&self, session: &Session) -> Result<(), Error> {
         let account = match session.active_account() {
             Some(account) => account,
-            None => return Err(NOT_SIGNED_IN.to_string()),
+            None => return Err(Error::NotSignedIn),
         };
 
         let loaded = api::me(&account.server, &account.session).await?;

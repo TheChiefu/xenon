@@ -1,4 +1,3 @@
-import { Strings } from "../../strings.slint";
 import { Layout } from "../../layout.slint";
 import { Theme } from "../../theme.slint";
 import { Server } from "../../state/server.slint";
@@ -11,40 +10,40 @@ export component ServerDetails inherits PopupWindow {
 
     Panel {
         Detail {
-            label: Strings.server-name;
+            label: @tr("label-server-name");
             value: Server.name;
         }
 
         Detail {
-            label: Strings.server-description;
+            label: @tr("label-server-description");
             value: Server.description;
         }
 
         Detail {
-            label: Strings.server-kind;
+            label: @tr("label-server-kind");
             value: Server.kind;
         }
 
         Detail {
-            label: Strings.server-version;
+            label: @tr("label-server-version");
             value: Server.version;
         }
 
         Divider {}
 
         Text {
-            text: Strings.server-attributes;
+            text: @tr("label-server-attributes");
             color: Theme.colors.text;
             overflow: elide;
         }
 
         Detail {
-            label: Strings.file-size-max;
+            label: @tr("label-file-size-max");
             value: Server.file-size-max;
         }
 
         Detail {
-            label: Strings.attachments-max;
+            label: @tr("label-attachments-max");
             value: Server.attachments-max;
         }
     }

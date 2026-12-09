@@ -1,6 +1,5 @@
 import { Button, ButtonKind } from "../../widgets/button.slint";
 import { Panel } from "../../widgets/panel.slint";
-import { Strings } from "../../strings.slint";
 import { Layout } from "../../layout.slint";
 import { Session } from "../../state/session.slint";
 
@@ -9,13 +8,13 @@ export component IdentityMenu inherits PopupWindow {
 
     Panel {
         Button {
-            text: Strings.switch-account;
+            text: @tr("button-switch-account");
             kind: ButtonKind.normal;
             clicked => { Session.switch-account(); }
         }
 
         Button {
-            text: Strings.sign-out;
+            text: @tr("button-sign-out");
             kind: ButtonKind.danger;
             clicked => { Session.sign-out(); }
         }

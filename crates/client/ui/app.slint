@@ -1,4 +1,3 @@
-import { Strings } from "strings.slint";
 import { Layout } from "layout.slint";
 import { Theme } from "theme.slint";
 import { Status } from "state/status.slint";
@@ -11,11 +10,15 @@ import { Alert } from "alert.slint";
 import { Reconnecting } from "reconnecting.slint";
 import { Login } from "login/login.slint";
 import { Primary } from "primary.slint";
+import { Debugger, LogLevel, LogRow } from "debugger/window.slint";
 
-export { Status, Session, Profile, Server, Connection, Entry }
+export { Status, Session, Profile, Server, Connection, Entry, Debugger, LogLevel, LogRow }
 
 export component App inherits Window {
-    title: Strings.app-name;
+    callback open-debugger();
+
+    forward-focus: keys;
+    title: @tr("title-app");
     icon: @image-url("@assets/icon.png");
     preferred-width: Layout.window-width;
     preferred-height: Layout.window-height;
@@ -25,9 +28,16 @@ export component App inherits Window {
     default-font-size: 16px;
     default-font-family: "Segoe UI";
 
-    VerticalLayout {
-        if !Session.signed-in: Login { }
-        if Session.signed-in: Primary { }
+    keys := FocusScope {
+        KeyBinding {
+            keys: @keys(F12);
+            activated => { root.open-debugger(); }
+        }
+
+        VerticalLayout {
+            if !Session.signed-in: Login { }
+            if Session.signed-in: Primary { }
+        }
     }
 
     // Drawn over the screens so they don't shift when shown

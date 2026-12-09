@@ -1,0 +1,53 @@
+import { Theme } from "../../theme.slint";
+import { DebuggerStyle } from "../style.slint";
+
+export enum LogLevel { error, warning, info }
+
+export struct LogRow {
+    timestamp: string,
+    level: LogLevel,
+    message: string,
+}
+
+export component Row inherits HorizontalLayout {
+    in property <LogRow> log;
+
+    padding: DebuggerStyle.log-padding;
+    spacing: DebuggerStyle.log-spacing;
+
+    function color(level: LogLevel) -> color {
+        if level == LogLevel.error { return Theme.colors.log-error; }
+        if level == LogLevel.warning { return Theme.colors.log-warning; }
+        return Theme.colors.log-info;
+    }
+
+    function label(level: LogLevel) -> string {
+        if level == LogLevel.error { return @tr("log-level-error"); }
+        if level == LogLevel.warning { return @tr("log-level-warning"); }
+        return @tr("log-level-info");
+    }
+
+    TextInput {
+        text: root.log.timestamp;
+        color: Theme.colors.text-dim;
+        read-only: true;
+        font-family: DebuggerStyle.log-font;
+    }
+
+    TextInput {
+        text: root.log.message;
+        color: Theme.colors.text;
+        font-family: DebuggerStyle.log-font;
+        read-only: true;
+        single-line: false;
+        wrap: word-wrap;
+        horizontal-stretch: 1;
+    }
+
+    TextInput {
+        text: root.label(root.log.level);
+        font-family: DebuggerStyle.log-font;
+        color: root.color(root.log.level);
+        read-only: true;
+    }
+}

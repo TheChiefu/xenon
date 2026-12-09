@@ -1,6 +1,5 @@
 import { Layout } from "layout.slint";
 import { Theme } from "theme.slint";
-import { Strings } from "strings.slint";
 import { Connection } from "state/connection.slint";
 
 export component Reconnecting inherits VerticalLayout {
@@ -15,11 +14,26 @@ export component Reconnecting inherits VerticalLayout {
 
         HorizontalLayout {
             padding: Layout.control-padding;
+            spacing: Layout.control-padding;
 
             Text {
-                text: Strings.reconnecting(Connection.reconnect-seconds);
+                text: @tr("alert-reconnecting");
                 color: Theme.colors.text;
                 vertical-alignment: center;
+            }
+
+            HorizontalLayout {
+                Text {
+                    text: Connection.reconnect-seconds;
+                    color: Theme.colors.text;
+                    vertical-alignment: center;
+                }
+
+                Text {
+                    text: @tr("unit-seconds");
+                    color: Theme.colors.text;
+                    vertical-alignment: center;
+                }
             }
         }
     }

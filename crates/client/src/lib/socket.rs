@@ -5,11 +5,11 @@ use std::env;
 
 use tokio_tungstenite::tungstenite::http::Uri;
 
-use crate::api::ErrorMessage;
+use crate::errors::Error;
 
 /// Given an server, construct websocket URL based on it
 /// by adding relevant client parameters
-fn construct_websocket(server: &str) -> Result<Uri, ErrorMessage> {
+fn construct_websocket(server: &str) -> Result<Uri, Error> {
     let device = env::consts::OS;
     let appearance = "online";
     let ws_url = format!(
@@ -21,22 +21,22 @@ fn construct_websocket(server: &str) -> Result<Uri, ErrorMessage> {
 
     match ws_url.parse() {
         Ok(uri) => Ok(uri),
-        Err(e) => Err(format!("{e}")),
+        Err(err) => Err(Error::InvalidServerUrl(format!("{server}: {err}"))),
     }
 }
 
 // Convert URL to Websocket URI
-fn upgrade_url_to_ws(url: &str) -> Result<String, ErrorMessage> {
+fn upgrade_url_to_ws(url: &str) -> Result<String, Error> {
 
     let Some((scheme, rest)) = url.split_once("://") else {
-        return Err(format!("Invalid server URL: {url}"));
+        return Err(Error::InvalidServerUrl(url.to_string()));
     };
 
     // Convert prefix to websocket equivalent
     let ws_scheme = match scheme {
         "http" => "ws",
         "https" => "wss",
-        _ => return Err(format!("Unsupported URL scheme: {scheme}")),
+        _ => return Err(Error::UnsupportedScheme(scheme.to_string())),
     };
 
     // Reconstruct URL with upgraded websocket prefix

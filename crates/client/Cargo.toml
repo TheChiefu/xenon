@@ -10,14 +10,15 @@ publish = false
 path = "src/lib/mod.rs"
 
 [dependencies]
-types = { path = "../types" }
+chrono = "0.4.45"
+types = { path = "../types", features = ["links", "push", "rtc"] }
 futures-util = "0.3.33"
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 slint = "1.18"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
-tokio-tungstenite = { version = "0.29", features = ["rustls-tls-webpki-roots"] }
+tokio-tungstenite = { version = "0.29", features = ["rustls-tls-native-roots"] }
 uuid = { version = "1", features = ["serde"] }
 rfd = "0.17.2"
 

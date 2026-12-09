@@ -1,0 +1,52 @@
+# Titles
+title-app = "Xenon"
+title-debugger = "Debugger"
+
+# Tabs
+tab-login = "Login"
+tab-register = "Register"
+tab-accounts = "Accounts"
+
+# Labels
+label-username = "Username"
+label-password = "Password"
+label-display-name = "Display Name"
+label-registration-code = "Registration Code"
+label-server = "Server"
+label-server-attributes = "Attributes"
+label-server-name = "Name"
+label-server-description = "Description"
+label-server-kind = "Type"
+label-server-version = "Version"
+label-file-size-max = "Max File Size"
+label-attachments-max = "Attachments per Message"
+
+# Buttons
+button-sign-in = "Sign In"
+button-create-account = "Create Account"
+button-switch-account = "Switch Account"
+button-sign-out = "Sign Out"
+
+# Alerts
+alert-error = "Error"
+alert-reconnecting = "Disconnected. Reconnecting in"
+
+# Units
+unit-seconds = "s"
+
+# Errors
+error-not-signed-in = "Not signed in"
+error-invalid-server-url = "Invalid server URL"
+error-unsupported-scheme = "Unsupported URL scheme"
+
+# Dialogs
+dialog-sign-out-title = "Sign Out"
+dialog-sign-out-question = "Are you sure you want to sign out?"
+dialog-remove-account-title = "Remove Account"
+dialog-remove-account-question = "Are you sure you want to remove this account?"
+
+# Logs
+log-level-all = "All"
+log-level-error = "Error"
+log-level-warning = "Warning"
+log-level-info = "Info"

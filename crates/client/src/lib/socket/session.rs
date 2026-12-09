@@ -11,8 +11,9 @@ use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
 use types::events::{ClientEvent, ServerEvent};
 
 use crate::accounts::Account;
-use crate::api::ErrorMessage;
+use crate::errors::Error;
 use crate::events::EventWith;
+use crate::logs::LOGS;
 use crate::socket::construct_websocket;
 
 const LOCK_FAILED: &str = "socket should not be left locked by a crash";
@@ -32,7 +33,7 @@ pub struct SessionSocket {
 
 impl SessionSocket {
 
-    pub async fn connect(&self, account: Account) -> Result<(), ErrorMessage> {
+    pub async fn connect(&self, account: Account) -> Result<(), Error> {
 
         // Construct WebSocket URL
         let uri = construct_websocket(&account.server)?;
@@ -43,7 +44,7 @@ impl SessionSocket {
 
         let stream = match tokio_tungstenite::connect_async(request).await {
             Ok((stream, _)) => stream,
-            Err(e) => return Err(e.to_string()),
+            Err(e) => return Err(Error::Request(e.to_string())),
         };
 
         // Split socket stream
@@ -123,6 +124,6 @@ impl SessionSocket {
 fn receive(socket: &SessionSocket, text: &str) {
     match serde_json::from_str::<ServerEvent>(text) {
         Ok(event) => socket.event_received.publish(event),
-        Err(e) => eprintln!("{e}"),
+        Err(e) => LOGS.error(e.to_string()),
     }
 }

@@ -2,7 +2,7 @@
 
 use slint::{ComponentHandle, SharedString};
 
-use client::api::ErrorMessage;
+use client::errors::Error;
 use crate::gui;
 use crate::gui::subscriptions::{Subscribe, SubscribeWith};
 use crate::gui::window::{App, Status};
@@ -17,8 +17,10 @@ pub fn subscribe(app: &App) {
 
 // HELPER METHODS //
 
-fn show(app: &App, message: ErrorMessage) {
-    app.global::<Status>().set_error(message.into());
+fn show(app: &App, message: Error) {
+    app.global::<Status>().set_error(
+        format!("{message:?}").into()
+    );
 }
 
 fn clear(app: &App) {
