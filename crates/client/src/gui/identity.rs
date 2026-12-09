@@ -1,24 +1,25 @@
 //! Shows who is signed in on the toolbar's identity card
 
 use slint::{ComponentHandle, SharedString};
+use types::users::UserProfile;
 
-use client::events;
-use client::state::profile;
-use crate::gui::subscriptions::Subscribe;
+use crate::gui;
+use crate::gui::subscriptions::SubscribeWith;
 use crate::gui::window::{App, Profile};
 
 // PUBLIC METHODS //
 
 pub fn subscribe(app: &App) {
-    events::PROFILE_CHANGED.subscribe_window(app, refresh);
+    let ctx = gui::context();
+    ctx.profile.changed.subscribe_window(app, refresh);
 }
 
 // HELPER METHODS //
 
-fn refresh(app: &App) {
+fn refresh(app: &App, profile: Option<UserProfile>) {
     let displayed_profile = app.global::<Profile>();
 
-    match profile::get() {
+    match profile {
         Some(loaded) => {
             displayed_profile.set_username(loaded.username.into());
             displayed_profile.set_display_name(loaded.display_name.into());

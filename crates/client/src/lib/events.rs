@@ -2,8 +2,6 @@
 
 use std::sync::Mutex;
 
-use crate::api::ErrorMessage;
-
 const LOCK_FAILED: &str = "handlers should not be left locked by a crash";
 
 
@@ -37,6 +35,12 @@ impl Event {
     }
 }
 
+impl Default for Event {
+    fn default() -> Self {
+        Event::new()
+    }
+}
+
 /// Event with data
 pub struct EventWith<T> {
     handlers: Mutex<Vec<Box<dyn Fn(&T) + Send + Sync>>> // Vec of function signatures (w/data)
@@ -67,13 +71,8 @@ impl<T> EventWith<T> {
     }
 }
 
-
-// EVENTS //
-
-pub static WORKING: Event = Event::new();
-pub static DONE: Event = Event::new();
-pub static PROFILE_CHANGED: Event = Event::new();
-pub static SERVER_CHANGED: Event = Event::new();
-pub static SIGNED_IN: Event = Event::new();
-pub static SIGNED_OUT: Event = Event::new();
-pub static ERROR: EventWith<ErrorMessage> = EventWith::new();
+impl<T> Default for EventWith<T> {
+    fn default() -> Self {
+        EventWith::new()
+    }
+}

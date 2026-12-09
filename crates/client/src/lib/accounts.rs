@@ -7,7 +7,7 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-use crate::events;
+use crate::api::ErrorMessage;
 
 const ACCOUNTS_FILE: &str = "accounts.json";
 
@@ -50,37 +50,39 @@ pub fn active() -> Option<Account> {
 }
 
 /// Add or replace an account
-pub fn add(account: Account) {
+pub fn add(account: Account) -> Result<(), ErrorMessage> {
     let mut accounts = read();
     accounts.insert(account.key(), account);
-    write(&accounts);
+    write(&accounts)
 }
 
 /// Remove an account
-pub fn remove(key: &str) -> Option<Account> {
+pub fn remove(key: &str) -> Result<Option<Account>, ErrorMessage> {
     let mut accounts = read();
     let removed = accounts.remove(key);
-    write(&accounts);
-    removed
+    write(&accounts)?;
+    Ok(removed)
 }
 
 /// Mark an account as active
-pub fn activate(key: &str) -> Option<Account> {
+pub fn activate(key: &str) -> Result<Option<Account>, ErrorMessage> {
     let mut accounts = read();
-    let account = accounts.get_mut(key)?;
+    let Some(account) = accounts.get_mut(key) else {
+        return Ok(None);
+    };
     account.active = true;
     let activated = account.clone();
-    write(&accounts);
-    Some(activated)
+    write(&accounts)?;
+    Ok(Some(activated))
 }
 
 /// Mark an account as inactive
-pub fn deactivate(key: &str) {
+pub fn deactivate(key: &str) -> Result<(), ErrorMessage> {
     let mut accounts = read();
     if let Some(account) = accounts.get_mut(key) {
         account.active = false;
     }
-    write(&accounts);
+    write(&accounts)
 }
 
 // HELPERS //
@@ -102,11 +104,12 @@ fn read() -> BTreeMap<String, Account> {
 }
 
 /// Write the accounts file
-fn write(accounts: &BTreeMap<String, Account>) {
+fn write(accounts: &BTreeMap<String, Account>) -> Result<(), ErrorMessage> {
     let text = serde_json::to_string_pretty(accounts).expect("saved accounts should serialize");
 
-    if let Err(e) = fs::write(path(), text) {
-        events::ERROR.publish(e.to_string());
+    match fs::write(path(), text) {
+        Ok(()) => Ok(()),
+        Err(e) => Err(e.to_string()),
     }
 }
 

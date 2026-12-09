@@ -2,24 +2,30 @@
 
 use slint::{ComponentHandle, SharedString};
 use types::bytesize::ByteSize;
+use types::routes::server::ServerInfo;
 
-use client::events;
-use client::state::server;
-use crate::gui::subscriptions::Subscribe;
+use crate::gui;
+use crate::gui::subscriptions::SubscribeWith;
 use crate::gui::window::{App, Server};
 
 // PUBLIC METHODS //
 
 pub fn subscribe(app: &App) {
-    events::SERVER_CHANGED.subscribe_window(app, refresh);
+    let ctx = gui::context();
+    ctx.server.changed.subscribe_window(app, refresh);
+    ctx.socket.connection_changed.subscribe_window(app, show_connected);
 }
 
 // HELPER METHODS //
 
-fn refresh(app: &App) {
+fn show_connected(app: &App, connected: bool) {
+    app.global::<Server>().set_connected(connected);
+}
+
+fn refresh(app: &App, info: Option<ServerInfo>) {
     let displayed = app.global::<Server>();
 
-    match server::get() {
+    match info {
         Some(info) => {
             displayed.set_name(info.name.into());
             displayed.set_description(info.description.into());

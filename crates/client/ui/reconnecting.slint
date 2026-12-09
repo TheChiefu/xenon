@@ -1,0 +1,26 @@
+import { Layout } from "layout.slint";
+import { Theme } from "theme.slint";
+import { Strings } from "strings.slint";
+import { Connection } from "state/connection.slint";
+
+export component Reconnecting inherits VerticalLayout {
+    if Connection.reconnect-seconds > 0: Rectangle {
+        background: Theme.colors.status-busy;
+
+        Timer {
+            interval: 1s;
+            running: Connection.reconnect-seconds > 0;
+            triggered => { Connection.reconnect-seconds -= 1; }
+        }
+
+        HorizontalLayout {
+            padding: Layout.control-padding;
+
+            Text {
+                text: Strings.reconnecting(Connection.reconnect-seconds);
+                color: Theme.colors.text;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

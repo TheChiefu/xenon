@@ -7,5 +7,6 @@ fn main() -> Result<(), slint::PlatformError> {
     // Lets tokio::spawn be called from the UI thread while this is in scope
     let _runtime_context = runtime.enter();
 
-    gui::run()
+    let ctx = client::context::start();
+    gui::run(ctx)
 }

@@ -5,12 +5,14 @@ import { Status } from "state/status.slint";
 import { Session, Entry } from "state/session.slint";
 import { Profile } from "state/profile.slint";
 import { Server } from "state/server.slint";
+import { Connection } from "state/connection.slint";
 import { Progress } from "progress.slint";
 import { Alert } from "alert.slint";
+import { Reconnecting } from "reconnecting.slint";
 import { Login } from "login/login.slint";
 import { Primary } from "primary.slint";
 
-export { Status, Session, Profile, Server, Entry }
+export { Status, Session, Profile, Server, Connection, Entry }
 
 export component App inherits Window {
     title: Strings.app-name;
@@ -35,9 +37,12 @@ export component App inherits Window {
         height: self.preferred-height;
     }
 
-    Alert {
+    VerticalLayout {
         y: 0;
         width: root.width;
         height: self.preferred-height;
+
+        Alert { }
+        Reconnecting { }
     }
 }

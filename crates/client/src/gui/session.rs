@@ -11,8 +11,7 @@ use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use client::accounts;
 use client::auth;
-use client::events;
-use client::state::session;
+use crate::gui;
 use crate::gui::subscriptions::Subscribe;
 use crate::gui::window::{App, Entry, Session};
 
@@ -23,13 +22,14 @@ const REMOVE_QUESTION: &str = "Are you sure you want to remove this account?";
 
 /// Restore the session
 pub fn connect(app: &App) {
-    auth::restore();
+    let ctx = gui::context();
+    auth::restore(ctx);
 
-    events::SIGNED_IN.subscribe_window(app, show_signed_in);
-    events::SIGNED_OUT.subscribe_window(app, show_signed_out);
+    ctx.session.signed_in.subscribe_window(app, show_signed_in);
+    ctx.session.signed_out.subscribe_window(app, show_signed_out);
 
     let actions = app.global::<Session>();
-    actions.set_signed_in(session::active_account().is_some());
+    actions.set_signed_in(ctx.session.active_account().is_some());
     actions.on_sign_in(sign_in);
     actions.on_register(register);
     actions.on_switch_account(switch_account);
@@ -47,7 +47,9 @@ fn sign_in(
     password: SharedString,
     server: SharedString
 ) {
+    let ctx = gui::context();
     tokio::spawn(auth::sign_in(
+        ctx,
         username.to_string(),
         password.to_string(),
         server.to_string()
@@ -62,7 +64,9 @@ fn register(
     code: SharedString,
     server: SharedString
 ) {
+    let ctx = gui::context();
     tokio::spawn(auth::register(
+        ctx,
         username.to_string(),
         password.to_string(),
         display_name.to_string(),
@@ -72,7 +76,8 @@ fn register(
 }
 
 fn switch_account() {
-    auth::switch_account();
+    let ctx = gui::context();
+    auth::switch_account(ctx);
 }
 
 /// Ask to confirm before signing out
@@ -90,7 +95,8 @@ async fn confirm_sign_out() {
         .await;
 
     if let MessageDialogResult::Yes = answer {
-        auth::sign_out();
+        let ctx = gui::context();
+        auth::sign_out(ctx).await;
     }
 }
 
@@ -109,7 +115,8 @@ fn accounts() -> ModelRc<Entry> {
 }
 
 fn select(key: SharedString) {
-    auth::select(&key);
+    let ctx = gui::context();
+    auth::select(ctx, &key);
 }
 
 /// Ask to confirm before removing a saved account
@@ -124,7 +131,8 @@ fn remove(key: SharedString) {
         .show();
 
     if let MessageDialogResult::Yes = answer {
-        auth::remove(&key);
+        let ctx = gui::context();
+        auth::remove(ctx, &key);
     }
 }
 

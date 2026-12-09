@@ -1,28 +1,36 @@
 // Every piece of text the UI shows, kept in one place
 
 export global Strings {
-    out property <string> app-name: "Xenon";
+    out property <string> app-name: @tr("Xenon");
 
-    out property <string> login: "Login";
-    out property <string> register: "Register";
-    out property <string> accounts: "Accounts";
+    out property <string> login: @tr("Login");
+    out property <string> register: @tr("Register");
+    out property <string> accounts: @tr("Accounts");
 
-    out property <string> username: "Username";
-    out property <string> password: "Password";
-    out property <string> display-name: "Display Name";
-    out property <string> registration-code: "Registration Code";
-    out property <string> server: "Server";
-    out property <string> sign-in: "Sign In";
-    out property <string> create-account: "Create Account";
+    out property <string> username: @tr("Username");
+    out property <string> password: @tr("Password");
+    out property <string> display-name: @tr("Display Name");
+    out property <string> registration-code: @tr("Registration Code");
+    out property <string> server: @tr("Server");
+    out property <string> sign-in: @tr("Sign In");
+    out property <string> create-account: @tr("Create Account");
 
-    out property <string> server-name: "Name";
-    out property <string> server-description: "Description";
-    out property <string> server-kind: "Type";
-    out property <string> server-version: "Version";
-    out property <string> server-attributes: "Attributes";
-    out property <string> file-size-max: "Max File Size";
-    out property <string> attachments-max: "Attachments per Message";
+    out property <string> server-name: @tr("Name");
+    out property <string> server-description: @tr("Description");
+    out property <string> server-kind: @tr("Type");
+    out property <string> server-version: @tr("Version");
+    out property <string> server-attributes: @tr("Attributes");
+    out property <string> file-size-max: @tr("Max File Size");
+    out property <string> attachments-max: @tr("Attachments per Message");
 
-    out property <string> switch-account: "Switch Account";
-    out property <string> sign-out: "Sign Out";
+    out property <string> switch-account: @tr("Switch Account");
+    out property <string> sign-out: @tr("Sign Out");
+
+    public pure function error(message: string) -> string {
+        return @tr("Error: {}", message);
+    }
+
+    public pure function reconnecting(seconds: int) -> string {
+        return @tr("Disconnected. Reconnecting in {}s", seconds);
+    }
 }

@@ -3,15 +3,16 @@
 use slint::{ComponentHandle, SharedString};
 
 use client::api::ErrorMessage;
-use client::events;
+use crate::gui;
 use crate::gui::subscriptions::{Subscribe, SubscribeWith};
 use crate::gui::window::{App, Status};
 
 // PUBLIC METHODS //
 
 pub fn subscribe(app: &App) {
-    events::ERROR.subscribe_window(app, show);
-    events::WORKING.subscribe_window(app, clear);
+    let ctx = gui::context();
+    ctx.error.subscribe_window(app, show);
+    ctx.working.subscribe_window(app, clear);
 }
 
 // HELPER METHODS //

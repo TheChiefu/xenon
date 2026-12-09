@@ -1,45 +1,46 @@
+use std::time::Duration;
+
 use types::auth::Registration;
 
 use crate::accounts::{self, Account};
 use crate::api;
-use crate::events;
-use crate::state::profile;
-use crate::state::server;
-use crate::state::session;
+use crate::context::Context;
 
 // PUBLIC METHODS //
 
 /// Log in on the server and make the account the active one
 pub async fn sign_in(
+    ctx: &Context,
     username: String,
     password: String,
     server: String
 ) {
-    events::WORKING.publish();
+    ctx.working.publish();
 
     let server = server.trim_end_matches('/').to_string();
     match api::login(&server, &username, &password).await {
         Ok(token) => {
             let account = Account { server, username, session: token, active: true };
-            accounts::add(account.clone());
-            session::start(account);
-            tokio::spawn(begin());
-            events::DONE.publish();
-            events::SIGNED_IN.publish();
+            if let Err(reason) = accounts::add(account.clone()) {
+                ctx.error.publish(reason);
+            }
+            ctx.session.start(account);
+            ctx.done.publish();
         }
-        Err(reason) => events::ERROR.publish(reason),
+        Err(reason) => ctx.error.publish(reason),
     }
 }
 
 /// Create an account on the server and make it the active one
 pub async fn register(
+    ctx: &Context,
     username: String,
     password: String,
     display_name: String,
     code: String,
     server: String
 ) {
-    events::WORKING.publish();
+    ctx.working.publish();
 
     let server = server.trim_end_matches('/').to_string();
     let registration = Registration {
@@ -51,89 +52,122 @@ pub async fn register(
     match api::register(&server, &registration).await {
         Ok(token) => {
             let account = Account { server, username, session: token, active: true };
-            accounts::add(account.clone());
-            session::start(account);
-            tokio::spawn(begin());
-            events::DONE.publish();
-            events::SIGNED_IN.publish();
+            if let Err(reason) = accounts::add(account.clone()) {
+                ctx.error.publish(reason);
+            }
+            ctx.session.start(account);
+            ctx.done.publish();
         }
-        Err(reason) => events::ERROR.publish(reason),
+        Err(reason) => ctx.error.publish(reason),
     }
 }
 
 /// Sign in with a saved account's existing session
-pub fn select(key: &str) {
-    let Some(account) = accounts::activate(key) else {
-        return;
-    };
-
-    session::start(account);
-    tokio::spawn(begin());
-    events::SIGNED_IN.publish();
+pub fn select(ctx: &Context, key: &str) {
+    match accounts::activate(key) {
+        Ok(Some(account)) => ctx.session.start(account),
+        Ok(None) => {}
+        Err(reason) => ctx.error.publish(reason),
+    }
 }
 
 /// Restore the last active account
-pub fn restore() {
+pub fn restore(ctx: &Context) {
     if let Some(account) = accounts::active() {
-        session::start(account);
-        tokio::spawn(begin());
+        ctx.session.start(account);
     }
 }
 
 /// Stop using the active account, keeping it saved
-pub fn switch_account() {
-    if let Some(account) = session::active_account() {
-        accounts::deactivate(&account.key());
+pub fn switch_account(ctx: &Context) {
+    if let Some(account) = ctx.session.active_account() {
+        if let Err(reason) = accounts::deactivate(&account.key()) {
+            ctx.error.publish(reason);
+        }
     }
-    session::end();
-    events::SIGNED_OUT.publish();
+    ctx.session.end();
 }
 
 /// Remove the active account and end its session on the server
-pub fn sign_out() {
-    if let Some(account) = session::active_account() {
-        accounts::remove(&account.key());
-        tokio::spawn(end_session(account));
+pub async fn sign_out(ctx: &Context) {
+    let account = ctx.session.active_account();
+    ctx.session.end();
+
+    let Some(account) = account else {
+        return;
+    };
+    if let Err(reason) = accounts::remove(&account.key()) {
+        ctx.error.publish(reason);
     }
-    session::end();
-    events::SIGNED_OUT.publish();
+    api::sign_out(&account.server, &account.session).await.ok();
 }
 
-/// Remove a saved account and end its session on the server
-pub fn remove(key: &str) {
-    if let Some(account) = accounts::remove(key) {
-        tokio::spawn(end_session(account));
+/// Remove a saved account
+pub fn remove(ctx: &Context, key: &str) {
+    if let Err(reason) = accounts::remove(key) {
+        ctx.error.publish(reason);
     }
 }
 
 /// Load the signed-in session's data
-pub async fn begin() {
-    events::WORKING.publish();
+pub async fn load_session(ctx: &Context) {
+    ctx.working.publish();
 
-    tokio::spawn(load_server());
+    let loaded = tokio::try_join!(
+        ctx.server.load(&ctx.session),
+        ctx.profile.load(&ctx.session),
+    );
 
-    match profile::load().await {
-        Ok(()) => events::DONE.publish(),
-        Err(reason) => events::ERROR.publish(reason),
+    match loaded {
+        Ok(_) => ctx.done.publish(),
+        Err(reason) => ctx.error.publish(reason),
     }
 }
 
-// HELPERS //
-
-/// Load the session's server information
-async fn load_server() {
-    let Some(account) = session::active_account() else {
+/// Open the session's socket
+pub async fn open_socket(ctx: &Context) {
+    let Some(account) = ctx.session.active_account() else {
         return;
     };
 
-    match api::server_info(&account.server).await {
-        Ok(info) => server::set(Some(info)),
-        Err(reason) => events::ERROR.publish(reason),
+    // First connection, failure is reported
+    if let Err(reason) = ctx.socket.connect(account).await {
+        ctx.error.publish(reason);
+        return;
     }
+
+    reconnect(ctx).await;
 }
 
-async fn end_session(account: Account) {
-    if let Err(reason) = api::sign_out(&account.server, &account.session).await {
-        events::ERROR.publish(reason);
+/// Reconnect after the server drops the socket
+async fn reconnect(ctx: &Context) {
+    const MIN_HOLDOFF: Duration = Duration::from_secs(5);
+    const MAX_HOLDOFF: Duration = Duration::from_secs(30);
+    const MAX_ATTEMPTS: u32 = 10;
+
+    let mut holdoff = Duration::ZERO;
+    let mut attempts = 0;
+
+    while attempts < MAX_ATTEMPTS {
+        if !holdoff.is_zero() {
+            ctx.socket.reconnecting.publish(holdoff);
+        }
+        tokio::time::sleep(holdoff).await;
+
+        let Some(account) = ctx.session.active_account() else {
+            return;
+        };
+
+        // Retry immediately after a connection, back off after a failure
+        match ctx.socket.connect(account).await {
+            Ok(()) => {
+                holdoff = Duration::ZERO;
+                attempts = 0;
+            }
+            Err(_) => {
+                holdoff = holdoff.saturating_mul(2).clamp(MIN_HOLDOFF, MAX_HOLDOFF);
+                attempts += 1;
+            }
+        }
     }
 }

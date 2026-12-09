@@ -1,6 +1,7 @@
 //! The window's side of the client
 
 pub mod activity;
+pub mod connection;
 pub mod errors;
 pub mod subscriptions;
 pub mod identity;
@@ -12,19 +13,26 @@ mod window {
     slint::include_modules!();
 }
 
+use std::sync::OnceLock;
+
 use slint::ComponentHandle;
 
-use client::state;
-use client::state::profile;
+use client::context::Context;
 use crate::gui::window::App;
 
+static CONTEXT: OnceLock<&'static Context> = OnceLock::new();
+
+pub fn context() -> &'static Context {
+    CONTEXT.get().expect("the window should be running")
+}
+
 /// Open the window and run it until it closes
-pub fn run() -> Result<(), slint::PlatformError> {
+pub fn run(ctx: &'static Context) -> Result<(), slint::PlatformError> {
+    let _ = CONTEXT.set(ctx);
     let app = App::new()?;
 
-    profile::subscribe();
-    state::server::subscribe();
     activity::subscribe(&app);
+    connection::subscribe(&app);
     errors::subscribe(&app);
     identity::subscribe(&app);
     server::subscribe(&app);

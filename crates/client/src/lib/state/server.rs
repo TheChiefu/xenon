@@ -4,28 +4,44 @@ use std::sync::Mutex;
 
 use types::routes::server::ServerInfo;
 
-use crate::events;
+use crate::api::{self, ErrorMessage};
+use crate::events::EventWith;
+use crate::state::session::Session;
 
+const NOT_SIGNED_IN: &str = "Not signed in";
 const LOCK_FAILED: &str = "server info should not be left locked by a crash";
 
-static INFO: Mutex<Option<ServerInfo>> = Mutex::new(None);
-
-/// Get the server's information, if loaded
-pub fn get() -> Option<ServerInfo> {
-    INFO.lock().expect(LOCK_FAILED).clone()
+#[derive(Default)]
+pub struct Server {
+    pub changed: EventWith<Option<ServerInfo>>,
+    info: Mutex<Option<ServerInfo>>,
 }
 
-/// Replace the server's information
-pub fn set(info: Option<ServerInfo>) {
-    *INFO.lock().expect(LOCK_FAILED) = info;
-    events::SERVER_CHANGED.publish();
-}
+impl Server {
 
-/// Determine how subscribed events are handled
-pub fn subscribe() {
-    events::SIGNED_OUT.subscribe(clear);
-}
+    /// Load the session's server information
+    pub async fn load(&self, session: &Session) -> Result<(), ErrorMessage> {
+        let Some(account) = session.active_account() else {
+            return Err(NOT_SIGNED_IN.to_string());
+        };
 
-fn clear() {
-    set(None);
+        let info = api::server_info(&account.server).await?;
+        self.set_info(Some(info));
+        Ok(())
+    }
+
+    /// Get the server's information, if loaded
+    pub fn get_info(&self) -> Option<ServerInfo> {
+        self.info.lock().expect(LOCK_FAILED).clone()
+    }
+
+    /// Replace the server's information
+    pub fn set_info(&self, info: Option<ServerInfo>) {
+        *self.info.lock().expect(LOCK_FAILED) = info.clone();
+        self.changed.publish(info);
+    }
+
+    pub fn clear(&self) {
+        self.set_info(None);
+    }
 }
