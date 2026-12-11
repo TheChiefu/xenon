@@ -11,8 +11,12 @@ import { Reconnecting } from "reconnecting.slint";
 import { Login } from "login/login.slint";
 import { Primary } from "primary.slint";
 import { Debugger, LogLevel, LogRow } from "debugger/window.slint";
+import { LabelsError } from "labels/error.slint";
+import { LabelsLogLevel } from "labels/log_level.slint";
+import { SignOutConfirm } from "dialogs/sign_out.slint";
+import { RemoveAccountConfirm } from "dialogs/remove_account.slint";
 
-export { Status, Session, Profile, Server, Connection, Entry, Debugger, LogLevel, LogRow }
+export { Status, Session, Profile, Server, Connection, Entry, Debugger, LogLevel, LogRow, LabelsError, LabelsLogLevel, SignOutConfirm, RemoveAccountConfirm }
 
 export component App inherits Window {
     callback open-debugger();

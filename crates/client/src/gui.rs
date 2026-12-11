@@ -2,7 +2,8 @@
 
 pub mod activity;
 pub mod connection;
-pub mod errors;
+pub mod alert;
+pub mod labels;
 pub mod subscriptions;
 pub mod identity;
 pub mod server;
@@ -31,10 +32,13 @@ pub fn context() -> &'static Context {
 pub fn run(ctx: &'static Context) -> Result<(), slint::PlatformError> {
     let _ = CONTEXT.set(ctx);
     let app = App::new()?;
+    if let Ok(language) = std::env::var("XENON_LANG") {
+        let _ = slint::select_bundled_translation(&language);
+    }
 
     activity::subscribe(&app);
     connection::subscribe(&app);
-    errors::subscribe(&app);
+    alert::subscribe(&app);
     identity::subscribe(&app);
     server::subscribe(&app);
     session::connect(&app);

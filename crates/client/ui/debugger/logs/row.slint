@@ -1,5 +1,6 @@
 import { Theme } from "../../theme.slint";
 import { DebuggerStyle } from "../style.slint";
+import { LabelsLogLevel } from "../../labels/log_level.slint";
 
 export enum LogLevel { error, warning, info }
 
@@ -22,9 +23,9 @@ export component Row inherits HorizontalLayout {
     }
 
     function label(level: LogLevel) -> string {
-        if level == LogLevel.error { return @tr("log-level-error"); }
-        if level == LogLevel.warning { return @tr("log-level-warning"); }
-        return @tr("log-level-info");
+        if level == LogLevel.error { return LabelsLogLevel.error; }
+        if level == LogLevel.warning { return LabelsLogLevel.warning; }
+        return LabelsLogLevel.info;
     }
 
     TextInput {

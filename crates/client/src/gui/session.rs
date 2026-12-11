@@ -1,24 +1,12 @@
 //! Signing in and out from the window
 
-use rfd::{
-    AsyncMessageDialog,
-    MessageButtons,
-    MessageDialog,
-    MessageDialogResult,
-    MessageLevel,
-};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use client::accounts;
 use client::auth;
 use crate::gui;
 use crate::gui::subscriptions::Subscribe;
-use crate::gui::window::{App, Entry, Session};
-
-const SIGN_OUT_TITLE: &str = "Sign Out";
-const SIGN_OUT_QUESTION: &str = "Are you sure you want to sign out?";
-const REMOVE_TITLE: &str = "Remove Account";
-const REMOVE_QUESTION: &str = "Are you sure you want to remove this account?";
+use crate::gui::window::{App, Entry, RemoveAccountConfirm, Session, SignOutConfirm};
 
 /// Restore the session
 pub fn connect(app: &App) {
@@ -27,14 +15,15 @@ pub fn connect(app: &App) {
 
     ctx.session.signed_in.subscribe_window(app, show_signed_in);
     ctx.session.signed_out.subscribe_window(app, show_signed_out);
+    ctx.session.accounts_changed.subscribe_window(app, show_accounts);
 
     let actions = app.global::<Session>();
     actions.set_signed_in(ctx.session.active_account().is_some());
+    actions.set_accounts(accounts());
     actions.on_sign_in(sign_in);
     actions.on_register(register);
     actions.on_switch_account(switch_account);
     actions.on_sign_out(sign_out);
-    actions.on_accounts(accounts);
     actions.on_select(select);
     actions.on_remove(remove);
 }
@@ -82,22 +71,15 @@ fn switch_account() {
 
 /// Ask to confirm before signing out
 fn sign_out() {
-    tokio::spawn(confirm_sign_out());
-}
+    let Ok(dialog) = SignOutConfirm::new() else {
+        return;
+    };
 
-async fn confirm_sign_out() {
-    let answer = AsyncMessageDialog::new()
-        .set_title(SIGN_OUT_TITLE)
-        .set_description(SIGN_OUT_QUESTION)
-        .set_buttons(MessageButtons::YesNo)
-        .set_level(MessageLevel::Warning)
-        .show()
-        .await;
-
-    if let MessageDialogResult::Yes = answer { // BLOCKING, DO NOT DO
-        let ctx = gui::context();
-        auth::sign_out(ctx).await;
-    }
+    let sign_out_account = || {
+        tokio::spawn(auth::sign_out(gui::context()));
+    };
+    dialog.on_yes_clicked(sign_out_account);
+    let _ = dialog.show();
 }
 
 /// Get the saved accounts as rows for the login screen
@@ -121,19 +103,15 @@ fn select(key: SharedString) {
 
 /// Ask to confirm before removing a saved account
 fn remove(key: SharedString) {
+    let Ok(dialog) = RemoveAccountConfirm::new() else {
+        return;
+    };
 
-    // Blocking
-    let answer = MessageDialog::new()
-        .set_title(REMOVE_TITLE)
-        .set_description(REMOVE_QUESTION)
-        .set_buttons(MessageButtons::YesNo)
-        .set_level(MessageLevel::Warning)
-        .show();
-
-    if let MessageDialogResult::Yes = answer {
-        let ctx = gui::context();
-        auth::remove(ctx, &key);
-    }
+    let remove_account = move || {
+        auth::remove(gui::context(), &key);
+    };
+    dialog.on_yes_clicked(remove_account);
+    let _ = dialog.show();
 }
 
 // HELPERS //
@@ -144,4 +122,8 @@ fn show_signed_in(app: &App) {
 
 fn show_signed_out(app: &App) {
     app.global::<Session>().set_signed_in(false);
+}
+
+fn show_accounts(app: &App) {
+    app.global::<Session>().set_accounts(accounts());
 }

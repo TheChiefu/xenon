@@ -1,74 +1,128 @@
 msgid ""
 msgstr ""
+"Project-Id-Version: Xenon\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language: jp\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 # Titles
 msgid "title-app"
 msgstr "Xenon"
+
 msgid "title-debugger"
 msgstr "デバッガー"
 
 # Tabs
 msgid "tab-login"
-msgstr "ログイン"
+msgstr "サインイン"
+
 msgid "tab-register"
 msgstr "登録"
+
 msgid "tab-accounts"
 msgstr "アカウント"
 
 # Labels
 msgid "label-username"
 msgstr "ユーザー名"
+
 msgid "label-password"
 msgstr "パスワード"
+
 msgid "label-display-name"
 msgstr "表示名"
+
 msgid "label-registration-code"
 msgstr "招待コード"
+
 msgid "label-server"
 msgstr "サーバー"
+
 msgid "label-server-attributes"
 msgstr "属性"
+
 msgid "label-server-name"
 msgstr "名前"
+
 msgid "label-server-description"
 msgstr "説明"
+
 msgid "label-server-kind"
 msgstr "種類"
+
 msgid "label-server-version"
 msgstr "バージョン"
+
 msgid "label-file-size-max"
 msgstr "ファイルサイズ上限"
+
 msgid "label-attachments-max"
 msgstr "メッセージあたりの添付上限"
 
 # Buttons
 msgid "button-sign-in"
-msgstr "ログイン"
+msgstr "サインイン"
+
 msgid "button-create-account"
 msgstr "アカウントを作成"
+
 msgid "button-switch-account"
 msgstr "アカウントの切り替え"
+
 msgid "button-sign-out"
 msgstr "サインアウト"
+
+msgid "button-yes"
+msgstr "はい"
+
+msgid "button-no"
+msgstr "いいえ"
 
 # Alerts
 msgid "alert-error"
 msgstr "エラー"
-msgid "alert-reconnecting"
-msgstr "切断されました。再接続をしています"
+
+msgid "alert-reconnecting {}"
+msgstr "切断されました。再接続まで{}秒"
 
 # Units
 msgid "unit-seconds"
 msgstr "秒"
 
+# Errors
+msgid "error-not-signed-in"
+msgstr "サインインしていません"
+
+msgid "error-invalid-server-url"
+msgstr "無効なサーバーURL"
+
+msgid "error-unsupported-scheme"
+msgstr "サポートされていないURLスキーム"
+
+# Dialogs
+msgid "dialog-sign-out-title"
+msgstr "サインアウト"
+
+msgid "dialog-sign-out-question"
+msgstr "サインアウトしますか？"
+
+msgid "dialog-remove-account-title"
+msgstr "アカウントを削除"
+
+msgid "dialog-remove-account-question"
+msgstr "このアカウントをリストから削除しますか？"
+
 # Logs
 msgid "log-level-all"
-msgstr "全部"
+msgstr "すべて"
+
 msgid "log-level-error"
 msgstr "エラー"
+
 msgid "log-level-warning"
 msgstr "警告"
+
 msgid "log-level-info"
 msgstr "情報"

@@ -13,27 +13,13 @@ export component Reconnecting inherits VerticalLayout {
         }
 
         HorizontalLayout {
+            alignment: start;
             padding: Layout.control-padding;
-            spacing: Layout.control-padding;
 
             Text {
-                text: @tr("alert-reconnecting");
+                text: @tr("alert-reconnecting {}", Connection.reconnect-seconds);
                 color: Theme.colors.text;
                 vertical-alignment: center;
-            }
-
-            HorizontalLayout {
-                Text {
-                    text: Connection.reconnect-seconds;
-                    color: Theme.colors.text;
-                    vertical-alignment: center;
-                }
-
-                Text {
-                    text: @tr("unit-seconds");
-                    color: Theme.colors.text;
-                    vertical-alignment: center;
-                }
             }
         }
     }

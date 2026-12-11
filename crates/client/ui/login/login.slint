@@ -5,20 +5,10 @@ import { Accounts } from "accounts.slint";
 import { Tabs, LoginTab } from "tabs.slint";
 import { Layout } from "../layout.slint";
 import { Theme } from "../theme.slint";
-import { Session, Entry } from "../state/session.slint";
+import { Session } from "../state/session.slint";
 
 export component Login inherits Rectangle {
-    property <[Entry]> accounts;
     property <LoginTab> tab;
-
-    init => {
-        root.accounts = Session.accounts();
-    }
-
-    function remove(key: string) {
-        Session.remove(key);
-        root.accounts = Session.accounts();
-    }
 
     VerticalLayout {
         alignment: center;
@@ -57,8 +47,8 @@ export component Login inherits Rectangle {
                     if root.tab == LoginTab.register: Register {}
 
                     if root.tab == LoginTab.accounts: Accounts {
-                        accounts: root.accounts;
-                        removed(key) => { root.remove(key); }
+                        accounts: Session.accounts;
+                        removed(key) => { Session.remove(key); }
                     }
                 }
             }

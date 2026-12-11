@@ -11,6 +11,7 @@ const LOCK_FAILED: &str = "session should not be left locked by a crash";
 pub struct Session {
     pub signed_in: Event,
     pub signed_out: Event,
+    pub accounts_changed: Event,
     active: Mutex<Option<Account>>,
 }
 

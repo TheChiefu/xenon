@@ -4,8 +4,9 @@ use slint::{ComponentHandle, SharedString};
 
 use client::errors::Error;
 use crate::gui;
+use crate::gui::labels;
 use crate::gui::subscriptions::{Subscribe, SubscribeWith};
-use crate::gui::window::{App, Status};
+use crate::gui::window::{App, LabelsError, Status};
 
 // PUBLIC METHODS //
 
@@ -17,10 +18,9 @@ pub fn subscribe(app: &App) {
 
 // HELPER METHODS //
 
-fn show(app: &App, message: Error) {
-    app.global::<Status>().set_error(
-        format!("{message:?}").into()
-    );
+fn show(app: &App, error: Error) {
+    let text = labels::error(&app.global::<LabelsError>(), error);
+    app.global::<Status>().set_error(text.into());
 }
 
 fn clear(app: &App) {

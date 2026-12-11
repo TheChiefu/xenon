@@ -1,0 +1,9 @@
+import { Confirm } from "confirm.slint";
+
+export component RemoveAccountConfirm inherits Confirm {
+    window-title: @tr("dialog-remove-account-title");
+    message: @tr("dialog-remove-account-question");
+    callback yes-clicked();
+
+    accepted => { root.yes-clicked(); }
+}

@@ -22,8 +22,9 @@ pub async fn sign_in(
     match api::login(&server, &username, &password).await {
         Ok(token) => {
             let account = Account { server, username, session: token, active: true };
-            if let Err(reason) = accounts::add(account.clone()) {
-                ctx.error.publish(reason);
+            match accounts::add(account.clone()) {
+                Ok(_) => ctx.session.accounts_changed.publish(),
+                Err(reason) => ctx.error.publish(reason),
             }
             ctx.session.start(account);
             ctx.done.publish();
@@ -53,8 +54,9 @@ pub async fn register(
     match api::register(&server, &registration).await {
         Ok(token) => {
             let account = Account { server, username, session: token, active: true };
-            if let Err(reason) = accounts::add(account.clone()) {
-                ctx.error.publish(reason);
+            match accounts::add(account.clone()) {
+                Ok(_) => ctx.session.accounts_changed.publish(),
+                Err(reason) => ctx.error.publish(reason),
             }
             ctx.session.start(account);
             ctx.done.publish();
@@ -97,16 +99,18 @@ pub async fn sign_out(ctx: &Context) {
     let Some(account) = account else {
         return;
     };
-    if let Err(reason) = accounts::remove(&account.key()) {
-        ctx.error.publish(reason);
+    match accounts::remove(&account.key()) {
+        Ok(_) => ctx.session.accounts_changed.publish(),
+        Err(reason) => ctx.error.publish(reason),
     }
     api::sign_out(&account.server, &account.session).await.ok();
 }
 
 /// Remove a saved account
 pub fn remove(ctx: &Context, key: &str) {
-    if let Err(reason) = accounts::remove(key) {
-        ctx.error.publish(reason);
+    match accounts::remove(key) {
+        Ok(_) => ctx.session.accounts_changed.publish(),
+        Err(reason) => ctx.error.publish(reason),
     }
 }
 

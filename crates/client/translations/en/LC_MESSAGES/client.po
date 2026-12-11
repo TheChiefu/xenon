@@ -1,63 +1,91 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: Xenon\n"
 "Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # Titles
 msgid "title-app"
 msgstr "Xenon"
+
 msgid "title-debugger"
 msgstr "Debugger"
 
 # Tabs
 msgid "tab-login"
 msgstr "Login"
+
 msgid "tab-register"
 msgstr "Register"
+
 msgid "tab-accounts"
 msgstr "Accounts"
 
 # Labels
 msgid "label-username"
 msgstr "Username"
+
 msgid "label-password"
 msgstr "Password"
+
 msgid "label-display-name"
 msgstr "Display Name"
+
 msgid "label-registration-code"
 msgstr "Registration Code"
+
 msgid "label-server"
 msgstr "Server"
+
 msgid "label-server-attributes"
 msgstr "Attributes"
+
 msgid "label-server-name"
 msgstr "Name"
+
 msgid "label-server-description"
 msgstr "Description"
+
 msgid "label-server-kind"
 msgstr "Type"
+
 msgid "label-server-version"
 msgstr "Version"
+
 msgid "label-file-size-max"
 msgstr "Max File Size"
+
 msgid "label-attachments-max"
 msgstr "Attachments per Message"
 
 # Buttons
 msgid "button-sign-in"
 msgstr "Sign In"
+
 msgid "button-create-account"
 msgstr "Create Account"
+
 msgid "button-switch-account"
 msgstr "Switch Account"
+
 msgid "button-sign-out"
 msgstr "Sign Out"
+
+msgid "button-yes"
+msgstr "Yes"
+
+msgid "button-no"
+msgstr "No"
 
 # Alerts
 msgid "alert-error"
 msgstr "Error"
-msgid "alert-reconnecting"
-msgstr "Disconnected. Reconnecting in"
+
+msgid "alert-reconnecting {}"
+msgstr "Disconnected. Reconnecting in {}s"
 
 # Units
 msgid "unit-seconds"
@@ -66,27 +94,35 @@ msgstr "s"
 # Errors
 msgid "error-not-signed-in"
 msgstr "Not signed in"
+
 msgid "error-invalid-server-url"
 msgstr "Invalid server URL"
+
 msgid "error-unsupported-scheme"
 msgstr "Unsupported URL scheme"
 
 # Dialogs
 msgid "dialog-sign-out-title"
 msgstr "Sign Out"
+
 msgid "dialog-sign-out-question"
 msgstr "Are you sure you want to sign out?"
+
 msgid "dialog-remove-account-title"
 msgstr "Remove Account"
+
 msgid "dialog-remove-account-question"
 msgstr "Are you sure you want to remove this account?"
 
 # Logs
 msgid "log-level-all"
 msgstr "All"
+
 msgid "log-level-error"
 msgstr "Error"
+
 msgid "log-level-warning"
 msgstr "Warning"
+
 msgid "log-level-info"
 msgstr "Info"

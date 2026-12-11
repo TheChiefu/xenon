@@ -1,0 +1,9 @@
+import { Confirm } from "confirm.slint";
+
+export component SignOutConfirm inherits Confirm {
+    window-title: @tr("dialog-sign-out-title");
+    message: @tr("dialog-sign-out-question");
+    callback yes-clicked();
+
+    accepted => { root.yes-clicked(); }
+}

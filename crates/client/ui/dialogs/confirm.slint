@@ -1,0 +1,32 @@
+import { Button } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+
+export component Confirm inherits Dialog {
+    in property <string> window-title;
+    in property <string> message;
+    callback accepted();
+
+    title: root.window-title;
+    background: Theme.colors.background;
+
+    Text {
+        text: root.message;
+        color: Theme.colors.text;
+        wrap: word-wrap;
+    }
+
+    Button {
+        text: @tr("button-yes");
+        dialog-button-role: accept;
+        clicked => {
+            root.accepted();
+            root.hide();
+        }
+    }
+
+    Button {
+        text: @tr("button-no");
+        dialog-button-role: reject;
+        clicked => { root.hide(); }
+    }
+}
