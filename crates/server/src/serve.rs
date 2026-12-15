@@ -54,8 +54,9 @@ pub async fn tls(app: Router, bind_addr: SocketAddr) {
 pub async fn plaintext(app: Router, bind_addr: SocketAddr) {
     if !config::get().binds_loopback() {
         tracing::warn!(
-            "bind.ip is not a loopback address and no certificate is configured, \
-             traffic is unencrypted."
+            "{} is not a loopback address and no certificate is configured, \
+             traffic is unencrypted.",
+            bind_addr.ip()
         );
     }
 

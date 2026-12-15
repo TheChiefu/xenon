@@ -85,7 +85,7 @@ export async function enablePush(): Promise<string | undefined> {
     const applicationServerKey = await fetchVAPID(url);
 
     // Register service worker and subscribe to push
-    const registration = await navigator.serviceWorker.register("/sw.js");
+    const registration = await navigator.serviceWorker.register("./sw.js");
     const subscription = await registration.pushManager.subscribe({
       applicationServerKey,
       userVisibleOnly: true
