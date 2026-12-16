@@ -15,7 +15,7 @@ self.addEventListener('push', (event) => {
     body: data.body || '',
     tag: data.room_id || 'xenon',
     renotify: Boolean(data.renotify),
-    icon: '/icon-192.png',
+    icon: './icon-192.png',
   };
 
   event.waitUntil(self.registration.showNotification(title, options));

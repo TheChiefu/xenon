@@ -77,7 +77,7 @@ or function instead. Logic that needs its own tests should live in its own named
 Write lifetime annotations only where the compiler requires them. Prefer taking an owned value, or calling
 `.clone()`, when it lets you drop a lifetime annotation.
 
-Note: This is a personal preference as I am not an experienced rust developer (TheChiefu)
+Note: This keeps the code approachable for developers less experienced with Rust.
 
 ### File and module structure
 

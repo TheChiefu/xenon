@@ -1,12 +1,31 @@
 <script lang="ts">
 import download from "@assets/icons/download.svg?raw";
+import { fetchFileBlob } from "@/lib/utils";
 
 interface Props {
-    url: string;
+    id: string;
+    spoiler?: boolean;
     filename: string;
+    // The file's formatted size, shown next to the name
+    size?: string;
 }
 
-let { url, filename }: Props = $props();
+let { id, spoiler, filename, size }: Props = $props();
+let url = $state("");
+
+// Fetches the file when the card is clicked, then downloads it through the anchor
+function onAnchorClick(event: MouseEvent): void {
+    if (url !== "") {
+        return;
+    }
+
+    event.preventDefault();
+    const anchor = event.currentTarget as HTMLAnchorElement;
+    fetchFileBlob(id, spoiler).then((fetched) => {
+        url = fetched.url;
+        anchor.click();
+    }).catch(console.warn);
+}
 </script>
 
 <style>
@@ -30,6 +49,12 @@ let { url, filename }: Props = $props();
         user-select: none;
     }
 
+    .size {
+        color: var(--text-dim);
+        font-size: 0.85rem;
+        user-select: none;
+    }
+
 </style>
 
 <a
@@ -38,7 +63,9 @@ let { url, filename }: Props = $props();
     download={filename}
     aria-label="Download attachment"
     title="Download Attachment"
+    onclick={onAnchorClick}
 >
     <span class="icon" aria-hidden="true">{@html download}</span>
     <span class="name">{filename}</span>
+    {#if size !== undefined}<span class="size">{size}</span>{/if}
 </a>
