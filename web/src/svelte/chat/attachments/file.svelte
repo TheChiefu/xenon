@@ -1,5 +1,6 @@
 <script lang="ts">
 import download from "@assets/icons/download.svg?raw";
+import { tick } from "svelte";
 import { fetchFileBlob } from "@/lib/utils";
 
 interface Props {
@@ -21,8 +22,9 @@ function onAnchorClick(event: MouseEvent): void {
 
     event.preventDefault();
     const anchor = event.currentTarget as HTMLAnchorElement;
-    fetchFileBlob(id, spoiler).then((fetched) => {
+    fetchFileBlob(id, spoiler).then(async (fetched) => {
         url = fetched.url;
+        await tick();
         anchor.click();
     }).catch(console.warn);
 }
