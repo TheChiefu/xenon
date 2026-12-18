@@ -1,4 +1,4 @@
-# Hosting Server
+# Hosting
 
 ## Environment Variables
 

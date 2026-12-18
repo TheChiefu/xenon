@@ -1,4 +1,4 @@
-# Building Server
+# Building
 
 Requires Rust 1.85 or newer (edition 2024), installed with [rustup](https://rustup.rs).
 System package managers may provide an older version.
@@ -50,7 +50,7 @@ Each service is a feature, and none are enabled by default:
 
 ## Build
 
-From `crates/server`, choosing the features to include:
+From the repository root, choosing the features to include:
 ```bash
 # No services
 cargo build --release
@@ -62,8 +62,7 @@ cargo build --release --features rtc,links
 cargo build --release --features full
 ```
 
-The binary is written to `target/release/xenon` at the repository root
-(`xenon.exe` on Windows).
+The binary is written to `target/release/xenon` (`xenon.exe` on Windows).
 
 ## TypeScript Bindings
 
