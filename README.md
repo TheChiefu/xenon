@@ -36,7 +36,7 @@ User accounts can be one of the following global roles:
 - [Hosting](docs/HOSTING.md): setup and running
 - [Configuration](docs/CONFIG.md): `config.toml` options
 - [Commands](docs/COMMANDS.md): console commands
-- [TypeScript Bindings](docs/BINDINGS.md): API types for web clients
+- [TypeScript Bindings](docs/BINDINGS.md): API types for TypeScript clients
 
 ## API
 The server exposes a REST API along with a WebSocket that delivers live events.
