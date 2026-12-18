@@ -1,4 +1,4 @@
-![project logo](./assets/logo.png)
+![project logo](./docs/logo.png)
 
 ## Description
 This repository is a set of tools for chatting between a small to medium
@@ -39,14 +39,12 @@ User accounts can be one of the following global roles:
 ## Building
 See the following guides for each section:
 - [Server](docs/building/SERVER.md): building from source
-- [Web Client](docs/building/WEB.md): building from source
 
 ## Hosting
 See the following guides, relevant to each section:
 - [Server](docs/hosting/SERVER.md): setup and running
   - [Configuration](docs/server/CONFIG.md): `config.toml` options
   - [Commands](docs/server/COMMANDS.md): console commands
-- [Web Client](docs/hosting/WEB.md): serving the web client
 
 ## API
 The server exposes a REST API along with a WebSocket that delivers live events.

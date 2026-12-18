@@ -2,6 +2,9 @@
 target/
 *.pdb
 
+# Generated TypeScript bindings
+crates/types/bindings/
+
 # Test Files/Folders
 
 # Server run outside crates/server/
