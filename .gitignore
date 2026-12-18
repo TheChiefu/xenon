@@ -1,18 +1,20 @@
 # Rust Files
 target/
-*.pdb
 
-# Generated TypeScript bindings
+# Generated TypeScript Bindings
 crates/types/bindings/
 
-# Test Files/Folders
-
-# Server run outside crates/server/
+# Server Files
+/config.toml
 /*.db
 /*.db-shm
 /*.db-wal
-/config.toml
 /*.log
+/files/
+
+# Development only files
+# Such as running a server there using cargo (easier cleanup)
+/dev/
 
 # AI Tools
 .claude/
