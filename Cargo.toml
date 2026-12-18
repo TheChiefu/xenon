@@ -1,3 +1,4 @@
 [workspace]
 resolver = "3"
-members = ["crates/server", "crates/client", "crates/types"]
+members = ["crates/server", "crates/types"]
+default-members = [] # No members are assumed at repo root
