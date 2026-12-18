@@ -64,3 +64,13 @@ cargo build --release --features full
 
 The binary is written to `target/release/xenon` at the repository root
 (`xenon.exe` on Windows).
+
+## TypeScript Bindings
+
+The API types in `crates/types` can be exported as TypeScript for clients. From
+`crates/types`:
+```bash
+cargo bindings
+```
+
+The files are written to `crates/types/bindings`, which is not tracked.

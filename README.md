@@ -1,17 +1,12 @@
 ![project logo](./docs/logo.png)
 
 ## Description
-This repository is a set of tools for chatting between a small to medium
-sized groups of friends.
-
-If is composed of:
-- Xenon (server): Self contained instance with public/hidden rooms
-- Web Client: To connect to Xenon servers (single page hosted)
-- Desktop Client (In Development): To connect to Xenon servers (native OS libraries)
+Xenon is a self contained chat server for small to medium sized groups of friends,
+with public and hidden rooms.
 
 Unlike Discord-style clones, this repo is not an ecosystem of deployable web services.
-It is a single server applications built in Rust using SQLite so that it is immediately
-deployable and a simple static web client to connect to servers.
+It is a single server application built in Rust using SQLite so that it is immediately
+deployable.
 
 ### Summary of the Server
 The room types are as follows:
@@ -36,15 +31,11 @@ User accounts can be one of the following global roles:
 - Visitor: Can join and post in rooms (cannot upload files nor create rooms)
   - New users are Visitors by default
 
-## Building
-See the following guides for each section:
-- [Server](docs/building/SERVER.md): building from source
-
-## Hosting
-See the following guides, relevant to each section:
-- [Server](docs/hosting/SERVER.md): setup and running
-  - [Configuration](docs/server/CONFIG.md): `config.toml` options
-  - [Commands](docs/server/COMMANDS.md): console commands
+## Documentation
+- [Building](docs/BUILDING.md): building from source
+- [Hosting](docs/HOSTING.md): setup and running
+- [Configuration](docs/CONFIG.md): `config.toml` options
+- [Commands](docs/COMMANDS.md): console commands
 
 ## API
 The server exposes a REST API along with a WebSocket that delivers live events.
